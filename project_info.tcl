@@ -1,6 +1,37 @@
 # This is an automatically generated file used by digilent_vivado_checkout.tcl to set project options
+set project_repo_path [file normalize [file dirname [info script]]]
+
+proc register_local_board_files {} {
+    global project_repo_path
+
+    set board_repo_paths [get_param board.repoPaths]
+    set registered_paths {}
+
+    foreach candidate [list \
+        [file join $project_repo_path board_files] \
+        [file join $project_repo_path repo local board_files] \
+    ] {
+        set candidate [file normalize $candidate]
+        if {![file isdirectory $candidate]} {
+            continue
+        }
+        if {[lsearch -exact $board_repo_paths $candidate] == -1} {
+            lappend board_repo_paths $candidate
+        }
+        lappend registered_paths $candidate
+    }
+
+    if {[llength $registered_paths] > 0} {
+        puts "INFO: Registering local board files from $registered_paths"
+        set_param board.repoPaths $board_repo_paths
+    } else {
+        puts "INFO: No local board_files directory found"
+    }
+}
+
 proc set_project_properties_post_create_project {proj_name} {
     set project_obj [get_projects $proj_name]
+    register_local_board_files
     set_property "part" "xc7z010clg400-1" $project_obj
     set_property "board_part" "digilentinc.com:zybo-z7-10:part0:1.1" $project_obj
     set_property "default_lib" "xil_defaultlib" $project_obj

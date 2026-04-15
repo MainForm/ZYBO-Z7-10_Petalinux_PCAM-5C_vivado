@@ -14,6 +14,7 @@
 !scripts/
 !hw_handoff/
 !device-tree/
+!board_files/
 
 # vivado workspace
 proj/*
