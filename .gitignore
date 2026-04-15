@@ -4,6 +4,7 @@
 # root
 /*
 !.gitignore
+!.gitmodules
 !README.md
 !LICENSE
 !project_info.tcl
